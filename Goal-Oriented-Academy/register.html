@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>დარეგისტრირება — GOA</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .saved-banner {
+    position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+    background: var(--bg3); border: 1px solid rgba(34,197,94,.4);
+    color: var(--green); font-size: .8rem; font-weight: 600;
+    padding: .4rem 1rem; border-radius: 6px; z-index: 200;
+    display: none; align-items: center; gap: .4rem; white-space: nowrap;
+  }
+  .saved-banner.show { display: flex; }
+
+  .reg-saved-info {
+    width: 100%; max-width: 340px;
+    background: rgba(34,197,94,.06);
+    border: 1px solid rgba(34,197,94,.2);
+    border-radius: .5rem;
+    padding: .75rem 1rem;
+    font-size: .8rem; color: var(--muted);
+    display: none;
+  }
+  .reg-saved-info.show { display: block; }
+  .reg-saved-info strong { color: var(--text); display: block; margin-bottom: .3rem; font-size: .82rem; }
+  .reg-saved-info button {
+    margin-top: .5rem; background: none; border: 1px solid var(--border);
+    color: var(--muted); font-size: .75rem; padding: .3rem .7rem;
+    border-radius: 4px; cursor: pointer; transition: color .2s, border-color .2s;
+  }
+  .reg-saved-info button:hover { color: var(--red); border-color: var(--red); }
+  
+  .pay-section {
+  width: 100%; max-width: 340px;
+  border-top: 1px solid var(--border);
+  padding-top: .85rem; margin-top: .25rem;
+}
+.pay-label {
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--muted); margin-bottom: .6rem; font-weight: 600;
+}
+.pay-logos { display: flex; gap: 1.5rem; align-items: center; flex-wrap: nowrap; }
+.pay-logo {
+  height: 32px; width: 120px;
+  object-fit: contain; object-position: left center;
+  opacity: .9;
+  transition: opacity .2s;
+}
+.pay-logo:hover { opacity: 1; }
+  .reg-contact-block {
+    width: 100%; max-width: 340px;
+    border-top: 1px solid var(--border);
+    padding-top: .85rem; margin-top: .25rem;
+    display: flex; flex-direction: column; gap: .45rem;
+  }
+  .reg-contact-block .contact-label {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--muted); font-weight: 600; margin-bottom: .1rem;
+  }
+  .reg-contact-link {
+    display: flex; align-items: center; gap: .5rem;
+    color: var(--muted); font-size: .85rem; text-decoration: none;
+    transition: color .2s;
+  }
+  .reg-contact-link:hover { color: var(--text); }
+  .reg-contact-link svg { flex-shrink: 0; opacity: .7; }
+  .reg-contact-link.fb:hover { color: #1877F2; }
+  .reg-contact-link.fb svg { opacity: 1; color: #1877F2; }
+  .reg-contact-link.phone:hover { color: var(--green); }
+  .reg-contact-link.email:hover { color: var(--green); }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Goal-Oriented Academy</a>
+    <div class="nav-links" id="navLinks">
+      <a href="about.html">ჩვენს შესახებ</a>
+      <a href="directions.html">მიმართულებები</a>
+      <a href="courses.html">კურსები</a>
+      <a class="register-link active" href="register.html">დარეგისტრირება</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.75rem">
+      <button class="theme-btn" onclick="toggleTheme()" title="თემა">🌙</button>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="saved-banner" id="savedBanner">✓ ინფორმაცია შენახულია</div>
+
+<div style="padding-top:64px;">
+  <div class="register-split">
+    <div class="reg-panel" id="panelMma" onclick="selectPanel('mma')">
+      <div class="reg-glow red"></div>
+      <div class="reg-accent right"></div>
+      <div class="reg-content">
+        <img src="MMA.jpg" alt="MMA" class="reg-logo">
+        <div class="reg-label">
+          <h2 id="mmaLabel">MMA</h2>
+          <p>Martial Arts</p>
+        </div>
+        <p class="reg-cta">დააჭირე რეგისტრაციისთვის</p>
+
+        <div class="reg-saved-info" id="mmaSavedInfo">
+          <strong>✓ შენახული მონაცემები:</strong>
+          <span id="mmaSavedText"></span>
+          <button onclick="clearSaved('mma'); event.stopPropagation()">🗑 გასუფთავება</button>
+        </div>
+
+        <div class="reg-form-wrap" onclick="event.stopPropagation()">
+          <h3 class="text-red">MMA-ზე რეგისტრაცია</h3>
+
+          <div class="form-group">
+            <label>კურსი</label>
+            <select id="mmaCourse">
+              <option value="MMA — 200 ლარი/თვე">MMA — 200 ლარი/თვე</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>ბანაკის ნაკადი (არასავალდებულო)</label>
+            <select id="mmaCamp">
+              <option value="">— ბანაკის ნაკადის არჩევის გარეშე —</option>
+              <option>ნაკადი 1 (27 ივნ - 1 ივლ)</option>
+              <option>ნაკადი 2 (1 - 5 ივლ)</option>
+              <option>ნაკადი 3 (9 - 13 ივლ)</option>
+              <option>ნაკადი 4 (13 - 17 ივლ)</option>
+              <option>ნაკადი 5 (17 - 21 ივლ)</option>
+              <option>ნაკადი 6 (21 - 25 ივლ)</option>
+              <option>ნაკადი 7 (25 - 29 ივლ)</option>
+              <option>ნაკადი 8 (29 ივლ - 2 აგვ)</option>
+              <option>ნაკადი 9 (2 - 6 აგვ)</option>
+              <option>ნაკადი 10 (6 - 10 აგვ) — MMA only</option>
+              <option>ნაკადი 11 (10 - 14 აგვ) — MMA only</option>
+              <option>ნაკადი 12 (14 - 18 აგვ)</option>
+              <option>ნაკადი 13 (18 - 22 აგვ)</option>
+              <option>ნაკადი 14 (22 - 26 აგვ)</option>
+              <option>ნაკადი 15 (26 - 30 აგვ)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>სახელი</label>
+            <input type="text" id="mmaName" placeholder="შენი სახელი">
+            <div class="form-error" id="mmaNameErr">სახელი მინიმუმ 2 სიმბოლო.</div>
+          </div>
+          <div class="form-group">
+            <label>გვარი</label>
+            <input type="text" id="mmaSurname" placeholder="შენი გვარი">
+            <div class="form-error" id="mmaSurnameErr">გვარი მინიმუმ 2 სიმბოლო.</div>
+          </div>
+          <div class="form-group">
+            <label>ტელეფონი</label>
+            <input type="tel" id="mmaPhone" placeholder="5XX XXX XXX">
+            <div class="form-error" id="mmaPhoneErr">ტელეფონი მინიმუმ 9 სიმბოლო.</div>
+          </div>
+          <div class="form-group">
+            <label>შეტყობინება (არასავალდებულო)</label>
+            <textarea id="mmaMsg" rows="2" placeholder="დამატებითი ინფორმაცია..."></textarea>
+          </div>
+
+          <button class="btn btn-red btn-full" onclick="submitForm('mma')">დარეგისტრირება</button>
+          <button class="reg-back" onclick="closePanel(event)">← უკან</button>
+
+          <div class="pay-section">
+            <div class="pay-label">გადახდის მეთოდები</div>
+            <div class="pay-logos">
+             <img src="tbc.png" alt="TBC Bank" class="pay-logo"> 
+            <img src="bog.png" alt="Bank of Georgia" class="pay-logo">
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="reg-divider" id="regDivider"></div>
+    <div class="reg-panel" id="panelProg" onclick="selectPanel('prog')">
+      <div class="reg-glow green"></div>
+      <div class="reg-accent left"></div>
+      <div class="reg-content">
+        <img src="coding.jpg" alt="Programming" class="reg-logo">
+        <div class="reg-label">
+          <h2 id="progLabel">Programming</h2>
+          <p>Code & Tech</p>
+        </div>
+        <p class="reg-cta">დააჭირე რეგისტრაციისთვის</p>
+
+        <div class="reg-saved-info" id="progSavedInfo">
+          <strong>✓ შენახული მონაცემები:</strong>
+          <span id="progSavedText"></span>
+          <button onclick="clearSaved('prog'); event.stopPropagation()">🗑 გასუფთავება</button>
+        </div>
+
+        <div class="reg-form-wrap" onclick="event.stopPropagation()">
+          <h3 class="text-green">Programming-ზე რეგისტრაცია</h3>
+
+          <div class="form-group">
+            <label>კურსი</label>
+            <select id="progCourse">
+              <option value="Easy — 290 ლარი/თვე (კვირაში 1)"selected >Easy — 290 ლარი/თვე (კვირაში 1)</option>
+              <option value="Middle — 310 ლარი/თვე (კვირაში 2)">Middle — 310 ლარი/თვე (კვირაში 2)</option>
+              <option value="Hard — 390 ლარი/თვე (კვირაში 3)">Hard — 390 ლარი/თვე (კვირაში 3)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>ბანაკის ნაკადი (არასავალდებულო)</label>
+            <select id="progCamp">
+              <option value="">— ბანაკის ნაკადის არჩევის გარეშე —</option>
+              <option>ნაკადი 1 (27 ივნ - 1 ივლ)</option>
+              <option>ნაკადი 2 (1 - 5 ივლ)</option>
+              <option>ნაკადი 3 (9 - 13 ივლ)</option>
+              <option>ნაკადი 4 (13 - 17 ივლ)</option>
+              <option>ნაკადი 5 (17 - 21 ივლ)</option>
+              <option>ნაკადი 6 (21 - 25 ივლ)</option>
+              <option>ნაკადი 7 (25 - 29 ივლ)</option>
+              <option>ნაკადი 8 (29 ივლ - 2 აგვ)</option>
+              <option>ნაკადი 9 (2 - 6 აგვ)</option>
+              <option>ნაკადი 12 (14 - 18 აგვ)</option>
+              <option>ნაკადი 13 (18 - 22 აგვ)</option>
+              <option>ნაკადი 14 (22 - 26 აგვ)</option>
+              <option>ნაკადი 15 (26 - 30 აგვ)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>სახელი</label>
+            <input type="text" id="progName" placeholder="შენი სახელი">
+            <div class="form-error" id="progNameErr">სახელი მინიმუმ 2 სიმბოლო.</div>
+          </div>
+          <div class="form-group">
+            <label>გვარი</label>
+            <input type="text" id="progSurname" placeholder="შენი გვარი">
+            <div class="form-error" id="progSurnameErr">გვარი მინიმუმ 2 სიმბოლო.</div>
+          </div>
+          <div class="form-group">
+            <label>ტელეფონი</label>
+            <input type="tel" id="progPhone" placeholder="5XX XXX XXX">
+            <div class="form-error" id="progPhoneErr">ტელეფონი მინიმუმ 9 სიმბოლო.</div>
+          </div>
+          <div class="form-group">
+            <label>შეტყობინება (არასავალდებულო)</label>
+            <textarea id="progMsg" rows="2" placeholder="დამატებითი ინფორმაცია..."></textarea>
+          </div>
+
+          <button class="btn btn-green btn-full" style="color:#000" onclick="submitForm('prog')">დარეგისტრირება</button>
+          <button class="reg-back" onclick="closePanel(event)">← უკან</button>
+          
+
+          <div class="pay-section">
+            <div class="pay-label">გადახდის მეთოდები</div>
+            <div class="pay-logos">
+             <img src="tbc.png" alt="TBC Bank" class="pay-logo"> 
+            <img src="bog.png" alt="Bank of Georgia" class="pay-logo">
+            </div>
+          </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle"></div>
+  <div class="toast-desc" id="toastDesc"></div>
+</div>
+
+<script src="nav.js"></script>
+<script src="register.js"></script>
+</body>
+</html>

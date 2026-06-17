@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOA — Goal-Oriented Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Goal-Oriented Academy</a>
+    <div class="nav-links" id="navLinks">
+      <a href="about.html">ჩვენს შესახებ</a>
+      <a href="directions.html">მიმართულებები</a>
+      <a href="courses.html">კურსები</a>
+      <a class="register-link" href="register.html">დარეგისტრირება</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.75rem">
+      <button class="theme-btn" onclick="toggleTheme()" title="თემა">🌙</button>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div style="padding-top:0; min-height:100vh;">
+  <section class="hero">
+    <div style="max-width:700px">
+      <div class="hero-logos fade-in">
+        <img src="coding.jpg" alt="GOA Coding" class="hero-logo-img green">
+        <img src="MMA.jpg" alt="GOA MMA" class="hero-logo-img red">
+      </div>
+      <h1 class="hero-title fade-in-delay-1">Goal-Oriented<br>Academy</h1>
+      <p class="hero-subtitle fade-in-delay-2">ადგილი, სადაც ამბიცია იქცევა შედეგად. აითვისე კოდი. დაეუფლე საბრძოლო ხელოვნებას.</p>
+      <div class="hero-btns fade-in-delay-3">
+        <a class="btn btn-white btn-lg" href="register.html">დარეგისტრირება</a>
+        <a class="btn btn-outline btn-lg" href="about.html">გაიგე მეტი</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="nav.js"></script>
+</body>
+</html>

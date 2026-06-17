@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ჩვენს შესახებ — GOA</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .camp-section { padding: 5rem 0; }
+  .camp-intro { color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 2.5rem; max-width: 680px; }
+  .camp-intro strong { color: var(--text); }
+
+  .camp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .camp-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    transition: border-color .2s, box-shadow .2s;
+    position: relative;
+  }
+  .camp-card:hover {
+    border-color: rgba(255,255,255,.15);
+    box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  }
+  .camp-card.mma-only {
+    border-color: rgba(239,68,68,.3);
+    background: linear-gradient(135deg, rgba(239,68,68,.05) 0%, var(--bg2) 100%);
+  }
+  .camp-card.mma-only:hover { border-color: rgba(239,68,68,.5); }
+
+  .camp-num {
+    font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .camp-dates {
+    font-size: 1.05rem; font-weight: 700; color: var(--text);
+    display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  }
+  .camp-dates .arrow { color: var(--muted); font-size: .9rem; }
+  .camp-range {
+    font-size: .8rem; color: var(--muted); display: flex; align-items: center; gap: .4rem;
+  }
+  .camp-range span { background: var(--bg3); border-radius: 4px; padding: .1rem .5rem; font-size: .75rem; }
+  .camp-badge {
+    position: absolute; top: .75rem; right: .75rem;
+    background: rgba(239,68,68,.15); color: var(--red);
+    font-size: .65rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; padding: .2rem .5rem; border-radius: 4px;
+    border: 1px solid rgba(239,68,68,.25);
+  }
+
+  .camp-note {
+    margin-top: 2rem;
+    padding: 1rem 1.5rem;
+    background: rgba(34,197,94,.06);
+    border: 1px solid rgba(34,197,94,.2);
+    border-radius: .75rem;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+  .camp-note strong { color: var(--green); }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Goal-Oriented Academy</a>
+    <div class="nav-links" id="navLinks">
+      <a href="about.html" class="active">ჩვენს შესახებ</a>
+      <a href="directions.html">მიმართულებები</a>
+      <a href="courses.html">კურსები</a>
+      <a class="register-link" href="register.html">დარეგისტრირება</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.75rem">
+      <button class="theme-btn" onclick="toggleTheme()" title="თემა">🌙</button>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div style="padding-top:64px; min-height:100vh;">
+  <section class="page-hero">
+    <div class="container-sm">
+      <h1 class="hero-title reveal">ჩვენს შესახებ</h1>
+      <p class="reveal">Goal-Oriented Academy — ადგილი, სადაც მიზანი მთავარი ღირებულებაა</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-sm about-text">
+      <p class="reveal"><strong>Goal-Oriented Academy (GOA)</strong> არ არის უბრალოდ სასწავლებელი. ეს არის გარემო, სადაც მიზანდასახულობა მთავარი ღირებულებაა. ჩვენ გვჯერა, რომ წარმატება მოითხოვს როგორც გონებრივ, ასევე ფიზიკურ სიძლიერეს.</p>
+      <p class="reveal">სწორედ ამიტომ, ჩვენ ვაერთიანებთ ორ სრულიად განსხვავებულ, მაგრამ მნიშვნელოვან დისციპლინას: <strong class="text-green">პროგრამირებას</strong> და <strong class="text-red">საბრძოლო ხელოვნებას (MMA)</strong>. ერთი ავითარებს ლოგიკას, ანალიტიკურ აზროვნებას და მომავლის ხედვას. მეორე კი — დისციპლინას, გამძლეობას და ფიზიკურ ძალას.</p>
+      <p class="reveal">GOA-ში სწავლა ნიშნავს კონკრეტულ შედეგებს. ჩვენ არ ვასწავლით მხოლოდ თეორიას — ჩვენ ვამზადებთ ადამიანებს, რომლებიც მზად არიან რეალური სამყაროსთვის.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt section-border">
+    <div class="container">
+      <h2 class="section-title reveal" style="text-align:center;margin-bottom:.5rem">ჩვენი ღირებულებები</h2>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="value-icon">🎯</div>
+          <h3>მიზანდასახულობა</h3>
+          <p>ყველა გაკვეთილი, ყველა ვარჯიში — კონკრეტული შედეგისკენ. GOA-ში დრო ფუჭად არ იხარჯება.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-1">
+          <div class="value-icon">💪</div>
+          <h3>დისციპლინა</h3>
+          <p>კოდი ისევე სჭირდება დისციპლინას, როგორც ბრძოლა. ჩვენ ვასწავლით ორივეს.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-2">
+          <div class="value-icon">🚀</div>
+          <h3>ზრდა</h3>
+          <p>Programming-ის კურსი კარს გიხსნის Design-ზე, Game Dev-ზე, Backend-სა და USA-ს შესაძლებლობებზე.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-sm">
+      <h2 class="reveal" style="font-size:1.75rem;font-weight:900;margin-bottom:1rem">⚡ Hackathon</h2>
+      <p class="text-muted reveal" style="line-height:1.7;margin-bottom:1.5rem">GOA-ს სტუდენტები მონაწილეობენ hackathon-ებში — 5-8 საათიანი ინტენსიური კოდინგის შეჯიბრებები, სადაც გუნდები ქმნიან რეალურ პროდუქტებს.</p>
+      <div class="hackathon-grid">
+        <div class="hackathon-item reveal"><span class="arrow">→</span><span>გუნდური მუშაობის რეალური გამოცდილება</span></div>
+        <div class="hackathon-item reveal reveal-delay-1"><span class="arrow">→</span><span>რეალური პრობლემების გადაწყვეტა ლიმიტირებულ დროში</span></div>
+        <div class="hackathon-item reveal"><span class="arrow">→</span><span>CV-ში დასამატებელი დასრულებული პროექტები</span></div>
+        <div class="hackathon-item reveal reveal-delay-1"><span class="arrow">→</span><span>ნეთვორქინგი ინდუსტრიის წარმომადგენლებთან</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="camp-section section-alt section-border">
+    <div class="container">
+      <h2 class="reveal" style="font-size:1.75rem;font-weight:900;margin-bottom:.5rem">🏕️ GOA ბანაკი</h2>
+      <p class="camp-intro reveal">
+        ბანაკი იქნება <strong>5-დღიანი</strong>. სურვილის შემთხვევაში შესაძლებელია <strong>გადაბმულად 2 ან მეტ ნაკადზე</strong> დასწრება.
+        ნაკადები 10 და 11 მხოლოდ MMA-ს მოსწავლეებისთვისაა.
+      </p>
+
+      <div class="camp-grid">
+
+        <div class="camp-card reveal">
+          <div class="camp-num">ნაკადი 1</div>
+          <div class="camp-dates">27 ივნისი <span class="arrow">→</span> 1 ივლისი</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal reveal-delay-1">
+          <div class="camp-num">ნაკადი 2</div>
+          <div class="camp-dates">1 ივლისი <span class="arrow">→</span> 5 ივლისი</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal reveal-delay-2">
+          <div class="camp-num">ნაკადი 3</div>
+          <div class="camp-dates">9 ივლისი <span class="arrow">→</span> 13 ივლისი</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal">
+          <div class="camp-num">ნაკადი 4</div>
+          <div class="camp-dates">13 ივლისი <span class="arrow">→</span> 17 ივლისი</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal reveal-delay-1">
+          <div class="camp-num">ნაკადი 5</div>
+          <div class="camp-dates">17 ივლისი <span class="arrow">→</span> 21 ივლისი</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal reveal-delay-2">
+          <div class="camp-num">ნაკადი 6</div>
+          <div class="camp-dates">21 ივლისი <span class="arrow">→</span> 25 ივლისი</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal">
+          <div class="camp-num">ნაკადი 7</div>
+          <div class="camp-dates">25 ივლისი <span class="arrow">→</span> 29 ივლისი</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal reveal-delay-1">
+          <div class="camp-num">ნაკადი 8</div>
+          <div class="camp-dates">29 ივლისი <span class="arrow">→</span> 2 აგვისტო</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal reveal-delay-2">
+          <div class="camp-num">ნაკადი 9</div>
+          <div class="camp-dates">2 აგვისტო <span class="arrow">→</span> 6 აგვისტო</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card mma-only reveal">
+          <div class="camp-badge">MMA only</div>
+          <div class="camp-num">ნაკადი 10</div>
+          <div class="camp-dates">6 აგვისტო <span class="arrow">→</span> 10 აგვისტო</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card mma-only reveal reveal-delay-1">
+          <div class="camp-badge">MMA only</div>
+          <div class="camp-num">ნაკადი 11</div>
+          <div class="camp-dates">10 აგვისტო <span class="arrow">→</span> 14 აგვისტო</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal reveal-delay-2">
+          <div class="camp-num">ნაკადი 12</div>
+          <div class="camp-dates">14 აგვისტო <span class="arrow">→</span> 18 აგვისტო</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal">
+          <div class="camp-num">ნაკადი 13</div>
+          <div class="camp-dates">18 აგვისტო <span class="arrow">→</span> 22 აგვისტო</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal reveal-delay-1">
+          <div class="camp-num">ნაკადი 14</div>
+          <div class="camp-dates">22 აგვისტო <span class="arrow">→</span> 26 აგვისტო</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+        <div class="camp-card reveal reveal-delay-2">
+          <div class="camp-num">ნაკადი 15</div>
+          <div class="camp-dates">26 აგვისტო <span class="arrow">→</span> 30 აგვისტო</div>
+          <div class="camp-range"><span>5 დღე</span></div>
+        </div>
+
+      </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <h2>კონტაქტი/Contact us</h2>
+      <p>გაქვთ კითხვები? მოგვწერეთ ჩვენს ოფიციალურ ფეისბუქ გვერდზე.</p>
+      <a href="https://www.facebook.com/nika11keshelava" target="_blank" class="fb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+         ჩვენი Facebook გვერდი
+      </a>
+    </div>
+  </section>
+</div>
+
+<script src="nav.js"></script>
+<script>initReveal();</script>
+</body>
+</html>
